@@ -1,0 +1,28 @@
+{
+    "name": "shaferllc/dumps",
+    "description": "Dump PHP values to the Dply Local desktop app — a native, zero-config debugger for .test sites.",
+    "keywords": ["debug", "dump", "laravel", "dply", "laradumps"],
+    "license": "MIT",
+    "authors": [
+        { "name": "Tom Shafer" }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Dumps\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Dumps\\DumpsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
