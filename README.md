@@ -22,12 +22,40 @@ safe to leave calls in your code.
 
 ## Install
 
+Once published to Packagist:
+
 ```bash
 composer require --dev shaferllc/dumps
 ```
 
-Laravel auto-discovers the service provider. Plain PHP works via the global
-helpers with no setup.
+**Before it's published** (or to use your local checkout), add a path repository
+to your project's `composer.json`:
+
+```json
+"repositories": [
+    { "type": "path", "path": "../dumps" }
+],
+"require-dev": {
+    "shaferllc/dumps": "*"
+}
+```
+
+Then `composer require --dev shaferllc/dumps`. Laravel auto-discovers the
+service provider; plain PHP works via the global helpers with no setup.
+
+## API
+
+```php
+dumps($x)->label('cart')->color('red')->screen('api'); // fluent
+dumpsd($x);                       // dump & die
+dumps($before, $after)->diff();   // show the delta
+dumps_pause($state);              // breakpoint — blocks until you Continue
+dumpsql();                        // capture SQL queries + N+1 for this request
+dumps_time('load'); /* … */ dumps_time('load');  // stopwatch
+```
+
+Auto-captured (Laravel, when enabled): SQL queries + N+1, logs, mail, jobs,
+HTTP-client calls, events, gate/policy checks, and Livewire component state.
 
 ## How it works
 
